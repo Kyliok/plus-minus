@@ -1,5 +1,5 @@
 // робота без інтернету: файли програми лежать у кеші телефону; записи тут не зберігаються
-const V='plus-minus-ef1258ae42',F=["./", "fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
+const V='plus-minus-b1ee773717',F=["./", "fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('plus-minus-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(self.registration.scope))return;
