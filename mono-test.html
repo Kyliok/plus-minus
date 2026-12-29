@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Перевірка monobank</title>
+<style>:root{color-scheme:light dark}body{margin:0;padding:24px 16px;font:17px/1.5 system-ui,sans-serif;max-width:560px}h1{font-size:24px;margin:0 0 8px}button{font:inherit;font-weight:700;width:100%;min-height:52px;border:0;border-radius:12px;background:#17191c;color:#fff;margin:16px 0}#r{font-weight:700}</style></head><body>
+<h1>Чи пускає monobank цю сторінку?</h1>
+<p>Ваш ключ для перевірки не потрібен. Сторінка надсилає банку запит із вигаданим ключем і дивиться, чи можна прочитати відповідь.</p>
+<button id="b">Перевірити</button><p id="r" role="status"></p><p id="d"></p>
+<script>
+const $=i=>document.getElementById(i);
+const ask=async(p,h)=>{try{const r=await fetch('https://api.monobank.ua'+p,{headers:h,cache:'no-store'});return 'відповідь '+r.status}catch(e){return null}};
+$('b').onclick=async()=>{
+  $('b').disabled=true;$('r').textContent='Перевіряю…';$('d').textContent='';
+  const a=await ask('/personal/client-info',{'X-Token':'test'}),b=a||await ask('/bank/currency',{});
+  $('r').textContent=!navigator.onLine?'Немає інтернету.':a?'Так, підключити можна напряму.':b?'Ні, напряму не можна: потрібен посередник.':'Відповіді немає. Схоже, напряму не можна, але спробуйте ще раз за хвилину.';
+  $('d').textContent='Подробиці: виписка — '+(a||'закрито')+', курси — '+(a?'не перевірялись':b||'закрито')+'. Надішліть цей екран у чат.';
+  $('b').disabled=false;
+};
+</script></body></html>
