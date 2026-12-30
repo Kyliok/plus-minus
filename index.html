@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Плюс Мінус</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.monobank.ua https://bank.gov.ua https://cdn.jsdelivr.net https://cabinet.tax.gov.ua; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Плюс Мінус"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://api.monobank.ua https://bank.gov.ua https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Плюс Мінус"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no"><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="stylesheet" href="fonts.css">
 <script>// сховище на телефоні: той самий інтерфейс, що й у сторінки, але документи лежать в IndexedDB браузера
 (()=>{
@@ -410,7 +410,6 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  <div id="ckst"><div class="act" style="margin-top:12px"><button type="button" class="main" id="ckgo">Сканувати QR</button><label class="ckfl">Фото чека<input type="file" id="ckf" accept="image/*"></label><button type="button" id="ckn">Без QR</button></div>
   <div id="ckcam" hidden><video id="ckv" playsinline muted></video><button type="button" id="ckx">Закрити</button></div></div>
  <p id="ckm" role="status" hidden></p><div id="ckd"></div>
- <details class="tile" id="ckk" hidden><summary>Товари автоматично</summary><p>У самому QR є лише сума, дата й номер. Щоб програма сама просила товари в податкової, створіть токен в Електронному кабінеті: Налаштування → Токени відкритої частини.</p><p id="ckks" class="empty" style="margin:0"></p><label>Токен податкової<input id="ckki" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button type="button" id="ckka">Зберегти токен</button><button type="button" id="ckkd" hidden>Видалити токен</button><p class="empty" style="margin:0">Токен лишається лише на цьому телефоні й іде тільки податковій.</p></details>
  </div></div>
 </div>
 </section>
@@ -493,7 +492,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  <button type="button" id="dgo" disabled>Стерти всі дані</button><p id="dms" role="status" style="margin-top:10px" hidden></p>
 </div></div>
 </div>
-<p class="by" lang="en">Created by Kyliok<br>Version 1.2.1</p>
+<p class="by" lang="en">Created by Kyliok<br>Version 1.2.2</p>
 </section>
 <dialog id="rs" aria-labelledby="rsh"><form method="dialog" id="rsf" novalidate>
  <header><h2 id="rsh"></h2><button type="button" id="rsx" aria-label="Закрити">×</button></header>
@@ -1124,18 +1123,8 @@ const DICT=[
 ["Сканувати QR","Сканировать QR","Scan QR"],
 ["Фото чека","Фото чека","Receipt photo"],
 ["Без QR","Без QR","Without QR"],
-["Товари автоматично","Товары автоматически","Items automatically"],
-["У самому QR є лише сума, дата й номер. Щоб програма сама просила товари в податкової, створіть токен в Електронному кабінеті: Налаштування → Токени відкритої частини.","В самом QR есть только сумма, дата и номер. Чтобы программа сама запрашивала товары у налоговой, создайте токен в Электронном кабинете: Налаштування → Токени відкритої частини.","The QR itself holds only the amount, date and number. To let the app request items from the tax service, create a token in the Electronic Cabinet: Налаштування → Токени відкритої частини."],
-["Токен податкової","Токен налоговой","Tax service token"],
-["Зберегти токен","Сохранить токен","Save token"],
-["Видалити токен","Удалить токен","Delete token"],
-["Токен лишається лише на цьому телефоні й іде тільки податковій.","Токен остаётся только на этом телефоне и отправляется только налоговой.","The token stays on this phone and is sent only to the tax service."],
-["Токен збережено","Токен сохранён","Token saved"],
-["Токен не додано","Токен не добавлен","No token added"],
 ["Виберіть категорію","Выберите категорию","Choose a category"],
 ["У цьому QR немає даних чека. Потрібен QR-код унизу фіскального чека.","В этом QR нет данных чека. Нужен QR-код внизу фискального чека.","This QR has no receipt data. Use the QR code at the bottom of a fiscal receipt."],
-["Отримую товари від податкової…","Получаю товары от налоговой…","Getting items from the tax service…"],
-["Податкова не віддала товари. Додайте їх текстом чека.","Налоговая не отдала товары. Добавьте их текстом чека.","The tax service did not return the items. Add them as receipt text."],
 ["Немає доступу до камери. Дозвольте його або виберіть фото чека.","Нет доступа к камере. Разрешите его или выберите фото чека.","No camera access. Allow it or choose a receipt photo."],
 ["Камера тут не відкривається. Виберіть фото чека.","Камера здесь не открывается. Выберите фото чека.","The camera can’t open here. Choose a receipt photo."],
 ["Шукаю QR на фото…","Ищу QR на фото…","Looking for a QR in the photo…"],
@@ -2156,10 +2145,9 @@ function funFx(){
 }
 $('ffx').onchange=async e=>{if(e.target.matches('[data-fxs]')){const v=e.target.value;e.target.blur();await funSet({fx:v});return funFx()}const id=e.target.dataset.fxb;if(!id)return;const t=e.target.value.trim(),v=t?parseR(t):0;if(t&&!okR(v))return toast(tx("Введіть курс числом, наприклад 44,97."));e.target.blur();await funSet({base:{...(fun.base||{}),[id]:v}});funFx()};
 $('ffx').onkeydown=e=>{if(e.key==='Enter')e.target.blur?.()};$('ffx').onclick=e=>{if(e.target.closest('[data-fxn]')){go('set');goSub('acc');scrollTo(0,0)}};
-// чек: QR дає суму, дату й номер; товари — від податкової (з токеном) або з тексту чека; записуємо лише після підтвердження
+// чек: QR дає суму, дату й номер каси; товари беремо з тексту чека; записуємо лише після підтвердження
 let C=null,cProf=null,cMsg='',cBusy=false,cCam=null,cTm=0;
 const cKey=()=>'chk-d-'+prof,cLoad=()=>{try{return JSON.parse(localStorage.getItem(cKey()))||null}catch(e){return null}},cSave=()=>{try{C?localStorage.setItem(cKey(),JSON.stringify(C)):localStorage.removeItem(cKey())}catch(e){}};
-const cTok=()=>{try{return localStorage.getItem('chk-token')||''}catch(e){return ''}};
 const cSay=t=>{cMsg=t;$('ckm').textContent=t;$('ckm').hidden=!t};
 const cNum=s=>{const v=parseFloat(String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace(/[−–]/g,'-'));return Number.isFinite(v)?Math.round(v*100):0};
 const cBr=s=>s.length>3&&s===s.toUpperCase()?s[0]+s.slice(1).toLowerCase():/^\p{Ll}/u.test(s)?s[0].toUpperCase()+s.slice(1):s;
@@ -2212,7 +2200,7 @@ const GD=[[/сигарет|стіки|heets|terea|тютюн|marlboro|parliament
   [/квиток|проїзд/,/транспорт/,1],[/зошит|ручка|олівц|книга|підручн|блокнот/,/навчан|книг|канц/,3],[/іграшк|(^| )гра |настільн/,/розваг|дит/,6],
   [/капучино|лате|латте|еспресо|американо|флет|піца|бургер|шаурм|суші|рол |хот-?дог|комбо|картопля фрі/,/кафе|ресторан|їжа/,4],
   [/шоколад|цукерк|печив|чіпс|морозив|торт|вафл|зефір|снек/,/солод|смаколик/,0],[/яблук|банан|помідор|томат|огірк|картопл|морква|цибул|апельсин|лимон|капуст/,/овоч|фрукт/,0],[/ковбас|сосис|куряч|курк|свинин|ялович|фарш|філе|риба|лосос/,/м.яс|риб/,0],[/молок|кефір|йогурт|сметан|сир |сирок|масло|вершк/,/молоч/,0]];
-const cShop=s=>{if(!s)return '';const c=mCat('out','',s);return c.cid&&!isOther({cat:c.cat,cid:null})?c.cid:/аптек/i.test(s)?cStd(5):/окко|wog|upg|укрнафта/i.test(s)?cStd(1):/кафе|кав|kava|ресторан|піц|mcdonald|макдональдз|круасан/i.test(s)?cStd(4):cStd(0)};
+const cSk=s=>nrm(shop(s)).trim().slice(0,60),cShop=s=>{if(!s)return '';const k=fun.sc?.[cSk(s)];if(k&&catsOf('out').some(c=>c.id===k))return k;const c=mCat('out','',s);return c.cid&&!isOther({cat:c.cat,cid:null})?c.cid:/аптек/i.test(s)?cStd(5):/окко|wog|upg|укрнафта/i.test(s)?cStd(1):/кафе|кав|kava|ресторан|піц|mcdonald|макдональдз|круасан/i.test(s)?cStd(4):cStd(0)};
 const cStd=i=>catsOf('out').find(c=>c.id==='std-out-'+i)?.id||'';
 function cGuess(n,s){
   const l=catsOf('out'),k=nrm(n).trim().slice(0,60),v=fun.it?.[k];if(v&&l.some(c=>c.id===v))return v;
@@ -2228,19 +2216,11 @@ function cSplit(){
   let rest=T-S,off=0;if(rest>0&&(rest>50||!I.length))add(C.rc,rest);else if(rest){const e=[...g],k=T/S;let d=T;if(rest<0&&rest<-50)off=-rest;for(const [c,a] of e){const v=Math.round(a*k);g.set(c,v);d-=v}if(d&&e.length){const b=[...g].sort((x,y)=>y[1]-x[1])[0];g.set(b[0],b[1]+d)}rest=0}else rest=0;
   return {g:[...g].filter(x=>x[1]>0),rest,off,T}}
 const cOpt=v=>`<option value="">${tx("Виберіть категорію")}</option>`+catsOf('out').map(c=>`<option value="${esc(c.id)}"${c.id===v?' selected':''}>${esc(c.lbl)}</option>`).join('');
-function cTake(t){const r=txtOf(t);C.items=r.items.map(x=>({...x,c:''}));if(r.sum&&(!C.sum||!C.qr))C.sum=r.sum;if(r.shop&&!C.shop)C.shop=r.shop;if(r.pay&&!C.hp)C.pay=r.pay;for(const x of C.items)x.c=cGuess(x.n,C.shop);C.rc=cShop(C.shop);if(C.pay)C.acc=cAcc(C.pay);return r.items.length}
-async function cStart(t){
+function cTake(t){const r=txtOf(t);C.items=r.items.map(x=>({...x,c:''}));if(r.sum&&(!C.sum||!C.qr))C.sum=r.sum;if(r.shop&&!C.shop)C.shop=r.shop;if(r.pay&&!C.hp)C.pay=r.pay;for(const x of C.items)x.c=cGuess(x.n,C.shop);if(!C.ru)C.rc=cShop(C.shop);if(C.pay)C.acc=cAcc(C.pay);return r.items.length}
+function cStart(t){
   const q=qrOf(t);if(!q){cSay(tx("У цьому QR немає даних чека. Потрібен QR-код унизу фіскального чека."));return}
-  cSay('');C={...q,qr:1,shop:'',pay:'',acc:'',items:[],rc:cShop(''),hp:0};cSave();const c=C;drawChk(true);$('ckd').scrollIntoView({block:'nearest'});
-  if(!window.plusLocal||!cTok()||!q.id)return;
-  cBusy=true;cSay(tx("Отримую товари від податкової…"));let ok=0;
-  try{
-    const u='https://cabinet.tax.gov.ua/ws/api_public/rro/chkAll?type=3&id='+encodeURIComponent(q.id)+'&fn='+encodeURIComponent(q.fn)+'&date='+encodeURIComponent(q.date+' '+q.time)+'&token='+encodeURIComponent(cTok());
-    const a=new AbortController(),z=setTimeout(()=>a.abort(),2e4);let j;try{j=await (await fetch(u,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal:a.signal})).json()}finally{clearTimeout(z)}
-    let x=String(j?.check||'');if(x&&/^[\w+/=\s-]+$/.test(x)){const b=Uint8Array.from(atob(x.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/')),k=>k.charCodeAt(0));try{x=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){x=new TextDecoder('windows-1251').decode(b)}}
-    if(C===c&&x){if(!C.shop&&j.name)C.shop=BRAND.test(j.name)?cBr(BRAND.exec(j.name)[0]):String(j.name).replace(/^.*?["«]|["»].*$/g,'').slice(0,40);ok=cTake(x)}
-  }catch(e){}
-  cBusy=false;if(C!==c)return;cSave();cSay(ok?'':tx("Податкова не віддала товари. Додайте їх текстом чека."));drawChk(true)}
+  // каса, з якої вже вносили чек, підказує магазин, а магазин підказує категорію
+  const sh=q.fn&&fun.sf?.[q.fn]||'';cSay('');C={...q,qr:1,shop:sh,pay:'',acc:'',items:[],rc:cShop(sh),hp:0};cSave();drawChk(true);$('ckd').scrollIntoView({block:'nearest'})}
 function camOff(){clearTimeout(cTm);if(cCam)for(const t of cCam.getTracks())t.stop();cCam=null;$('ckv').srcObject=null;$('ckcam').hidden=true}
 // читач QR вантажимо лише тоді, коли відкрили сканер; старі й бліді чеки читаються після легкого розмиття
 let qrP=null;const qrLoad=()=>qrP??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='qr.js';e.onload=ok;e.onerror=()=>{qrP=null;no()};document.head.append(e)}).then(async()=>{
@@ -2272,7 +2252,6 @@ $('ckf').onchange=async()=>{
 $('ckn').onclick=()=>{cSay('');camOff();C={key:'m'+Date.now(),qr:0,url:'',id:'',fn:'',sum:0,date:today(),time:new Date().toTimeString().slice(0,8),shop:'',pay:'',acc:'',items:[],rc:'',hp:0};cSave();drawChk(true);$('ckt')?.focus()};
 function drawChk(f){
   if(cProf!==prof){cProf=prof;C=cLoad();cSay('');f=true}
-  $('ckk').hidden=!window.plusLocal;$('ckks').textContent=cTok()?tx("Токен збережено"):tx("Токен не додано");$('ckkd').hidden=!cTok();
   if(!f&&$('ckd').contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   $('ckst').hidden=!!C;if(!C||!cready||!aready){$('ckd').innerHTML='';return}
   const s=cSplit(),l=catsOf('out'),nm=c=>l.find(k=>k.id===c)?.lbl||tx("Без категорії"),mo=cMono(),dup=C.key&&raw.some(x=>x.rk===C.key),A=cAccs();
@@ -2287,7 +2266,7 @@ function drawChk(f){
 $('ckd').oninput=e=>{if(e.target.id==='ckt'){C.txt=e.target.value.slice(0,2e4);cSave()}};
 $('ckd').onchange=e=>{
   const t=e.target,d=t.dataset;if(!C||t.id==='ckt')return;
-  if(d.k==='sum')C.sum=Math.max(0,parse(t.value)||0);else if(d.k==='shop'){C.shop=t.value.trim();if(!C.items.length)C.rc=cShop(C.shop)}else if(d.k==='acc'){C.acc=t.value;C.ha=1}else if(d.k)C[d.k]=t.value;
+  if(d.k==='sum')C.sum=Math.max(0,parse(t.value)||0);else if(d.k==='shop'){C.shop=t.value.trim();if(!C.ru)C.rc=cShop(C.shop);for(const x of C.items)if(!x.u)x.c=cGuess(x.n,C.shop)}else if(d.k==='acc'){C.acc=t.value;C.ha=1}else if(d.k){C[d.k]=t.value;if(d.k==='rc')C.ru=1}
   else if(d.a!==undefined)C.items[d.a].a=Math.max(0,parse(t.value)||0);else if(d.c!==undefined){C.items[d.c].c=t.value;C.items[d.c].u=1}
   // перехід на кнопку не має губитися через перемальовування
   cSave();setTimeout(()=>drawChk(true),t.tagName==='SELECT'?0:180)};
@@ -2306,11 +2285,14 @@ async function cPut(){
   catch(z){er=why(z);for(const D of done)try{await D.delete()}catch(e){}}
   bulk=false;cBusy=false;if(er){draw();return toast(er)}
   const it={...(fun.it||{})};for(const x of c.items)if(x.u&&x.c){const k=nrm(x.n).trim().slice(0,60);delete it[k];it[k]=x.c}
-  const o={it:Object.fromEntries(Object.entries(it).slice(-400))};if(c.ha&&!mo)o[c.pay==='cash'?'ca':'cb']=acc;await funSet(o);
+  const o={it:Object.fromEntries(Object.entries(it).slice(-400))};
+  // магазин → категорія: та, на яку пішла найбільша сума чека
+  if(c.shop){const sc={...(fun.sc||{})},k=cSk(c.shop);if(k){delete sc[k];sc[k]=[...s.g].sort((a,b)=>b[1]-a[1])[0][0];o.sc=Object.fromEntries(Object.entries(sc).slice(-300))}
+    if(c.fn){const sf={...(fun.sf||{})};delete sf[c.fn];sf[c.fn]=c.shop;o.sf=Object.fromEntries(Object.entries(sf).slice(-300))}}
+  if(c.ha&&!mo)o[c.pay==='cash'?'ca':'cb']=acc;await funSet(o);
   C=null;cSave();cSay('');document.activeElement?.blur?.();draw();drawChk(true);$('l-chk').scrollIntoView({block:'nearest'});
   toast(tx("Чек внесено:")+' '+money(s.T),async()=>{bulk=true;try{if(mo){const {id,ci,...d}=mo;await K.doc(id).set(d)}for(const D of done)await D.delete()}finally{bulk=false;draw()}})}
-$('ckka').onclick=()=>{const t=$('ckki').value.trim();if(!/^[\w.~+/=-]{8,400}$/.test(t))return toast(tx("Вставте токен повністю, без пробілів."));try{localStorage.setItem('chk-token',t)}catch(e){}$('ckki').value='';drawChk();toast(tx("Токен збережено"))};
-$('ckkd').onclick=()=>{try{localStorage.removeItem('chk-token')}catch(e){}drawChk()};
+try{localStorage.removeItem('chk-token')}catch(e){}
 // monobank: лише у версії на телефоні. Токен лежить у пам'яті браузера й іде тільки на api.monobank.ua
 const MAPI='https://api.monobank.ua',MCUR={980:'UAH',840:'USD',978:'EUR'},MGAP=61e3,MDAY=86400;
 const mKey=()=>'mono-'+prof,mLoad=()=>{try{return JSON.parse(localStorage.getItem(mKey()))||null}catch(e){return null}};
