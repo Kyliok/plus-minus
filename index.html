@@ -411,7 +411,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
    <div class="act"><button type="button" class="main" id="padd">Зберегти</button><button type="button" id="pcl">Закрити</button></div><button type="button" id="prm" hidden>Видалити платіж</button></div>
  </div></div>
 <div class="ai"><h2><button type="button" class="ah" id="l-inf" aria-expanded="false" aria-controls="h-inf"><span class="al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Інфляція<small class="sb">Як змінився ваш чек</small></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
-<div class="ap fun" id="h-inf" role="region" aria-labelledby="l-inf" hidden><h3>Особиста інфляція</h3><p class="fs">Як змінився ваш середній чек проти попереднього періоду.</p>
+<div class="ap fun" id="h-inf" role="region" aria-labelledby="l-inf" hidden><h3>Особиста інфляція</h3><p class="fs">Як змінився ваш середній чек у кожній категорії.</p>
   <div class="hq" id="finp" role="group" aria-label="Період для порівняння"><button type="button" data-n="1" aria-pressed="true">Місяць</button><button type="button" data-n="6" aria-pressed="false">Пів року</button><button type="button" data-n="12" aria-pressed="false">Рік</button></div>
   <div class="mon bmon" style="margin:12px 0 8px"><button id="fprev" type="button" aria-label="Попередній період інфляції">←</button><b id="fname"></b><button id="fnext" type="button" aria-label="Наступний період інфляції">→</button></div><div id="finf"></div>
  </div></div>
@@ -499,7 +499,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  <button type="button" id="dgo" disabled>Стерти всі дані</button><p id="dms" role="status" style="margin-top:10px" hidden></p>
 </div></div>
 </div>
-<p class="by" lang="en">Created by Kyliok<br>Version 1.3.1</p>
+<p class="by" lang="en">Created by Kyliok<br>Version 1.3.2</p>
 </section>
 <dialog id="rs" aria-labelledby="rsh"><form method="dialog" id="rsf" novalidate>
  <header><h2 id="rsh"></h2><button type="button" id="rsx" aria-label="Закрити">×</button></header>
@@ -1078,18 +1078,18 @@ const DICT=[
 ["Курс оновлено.","Курс обновлён.","Rate updated."],
 ["Фішки","Фишки","Extras"],
 ["Особиста інфляція","Личная инфляция","Personal inflation"],
-["Як змінився ваш середній чек проти попереднього періоду.","Как изменился ваш средний чек против предыдущего периода.","How your average bill changed from the previous period."],
+["Як змінився ваш середній чек у кожній категорії.","Как изменился ваш средний чек в каждой категории.","How your average bill changed in each category."],
 ["Попередній період інфляції","Предыдущий период инфляции","Previous inflation period"],
 ["Наступний період інфляції","Следующий период инфляции","Next inflation period"],
 ["Виграш чи збиток від курсу","Выигрыш или убыток от курса","Exchange rate gain or loss"],
 ["Скільки гривень додала або забрала зміна курсу.","Сколько гривен добавило или забрало изменение курса.","How many hryvnias the rate change added or took away."],
 ["Створити рахунок","Создать счёт","Create an account"],
-["Поки що немає що порівнювати. Потрібно хоча б по 2 покупки в тому самому магазині або категорії в обох періодах.","Пока нечего сравнивать. Нужно хотя бы по 2 покупки в том же магазине или категории в обоих периодах.","Nothing to compare yet. You need at least 2 purchases in the same shop or category in both periods."],
+["Поки що немає що порівнювати. Потрібно хоча б по 2 покупки в тій самій категорії в обох періодах.","Пока нечего сравнивать. Нужно хотя бы по 2 покупки в той же категории в обоих периодах.","Nothing to compare yet. You need at least 2 purchases in the same category in both periods."],
 ["Ваш кошик подорожчав","Ваша корзина подорожала","Your basket got more expensive"],
 ["Ваш кошик подешевшав","Ваша корзина подешевела","Your basket got cheaper"],
 ["Ваш кошик не змінився","Ваша корзина не изменилась","Your basket did not change"],
 ["Середній чек:","Средний чек:","Average bill:"],
-["Чек росте і тоді, коли ви купуєте більше, а не лише коли дорожчають товари.","Чек растёт и тогда, когда вы покупаете больше, а не только когда дорожают товары.","The bill also grows when you buy more, not only when prices rise."],
+["Чек росте і тоді, коли ви купуєте більше або в іншому магазині, а не лише коли дорожчають товари.","Чек растёт и тогда, когда вы покупаете больше или в другом магазине, а не только когда дорожают товары.","The bill also grows when you buy more or in another shop, not only when prices rise."],
 ["Тут буде підсумок, коли у вас з’явиться рахунок або ціль у доларах чи євро.","Здесь будет итог, когда у вас появится счёт или цель в долларах либо евро.","A summary appears here once you have an account or goal in dollars or euros."],
 ["Ви виграли на курсі","Вы выиграли на курсе","You gained on the exchange rate"],
 ["Ви втратили на курсі","Вы потеряли на курсе","You lost on the exchange rate"],
@@ -2123,11 +2123,11 @@ const funP=v=>FG?v/FG.t:0,funTxt=v=>{const p=funP(v);return (p<.001?'<'+pc1(.001
 const funRow=x=>x.type==='out'&&funP(uah(x))>=.01?`<small class="fd">${esc(funTxt(uah(x)))}</small>`:'';
 function funHint(){const a=parse($('amount').value),on=!gm&&type==='out'&&a&&!!FG;$('funh').hidden=!on;if(on)$('funh').textContent=tx("Це")+' '+funTxt(uah({amount:a,cur:$('cur').value,r:formR()||rates}))}
 function drawFun(){funInf();funFx();drawChk()}
-// інфляція: середній чек того самого магазину (або категорії, якщо нотатки немає) у двох місяцях поспіль
+// інфляція: порівнюємо категорії, а не окремі магазини
 const mPlus=(m,n)=>{const [y,k]=m.split('-').map(Number);return isoD(new Date(y,k-1+n,1,12)).slice(0,7)};
-// n місяців до m включно проти стількох самих місяців перед ними
+// середній чек кожної головної категорії, підкатегорії входять у неї; n місяців до m включно проти стількох самих місяців перед ними
 function infOf(m,n){
-  const g=e=>{const o=new Map(),lo=mPlus(e,1-n),rk=new Set();for(const x of items)if(x.type==='out'&&!x.gid&&x.date.slice(0,7)>=lo&&x.date.slice(0,7)<=e){const t=x.note?shop(x.note):'',id=t?'s'+nrm(t):'c'+(x.cid||x.cat),q=o.get(id)||{n:t||full(x),ic:x.ci,s:0,c:0};q.s+=uah(x);if(!x.rk||!rk.has(id+x.rk))q.c++;if(x.rk)rk.add(id+x.rk);o.set(id,q)}return o},A=g(m),B=g(mPlus(m,-n)),l=[];
+  const g=e=>{const o=new Map(),lo=mPlus(e,1-n),rk=new Set();for(const x of items)if(x.type==='out'&&!x.gid&&x.date.slice(0,7)>=lo&&x.date.slice(0,7)<=e){const id=x.top||x.cat,q=o.get(id)||{n:id,ic:x.ti||x.ci,s:0,c:0};q.s+=uah(x);if(!x.rk||!rk.has(id+x.rk))q.c++;if(x.rk)rk.add(id+x.rk);o.set(id,q)}return o},A=g(m),B=g(mPlus(m,-n)),l=[];
   for(const [k,a] of A){const b=B.get(k);if(b&&a.c>=2&&b.c>=2)l.push({n:a.n,ic:a.ic,a:a.s/a.c,b:b.s/b.c,w:b.s,ca:a.c,cb:b.c,p:(a.s/a.c)/(b.s/b.c)-1})}
   const W=l.reduce((t,x)=>t+x.w,0);return {l:l.sort((x,y)=>Math.abs(y.p*y.w)-Math.abs(x.p*x.w)),p:W?l.reduce((t,x)=>t+x.w*x.p,0)/W:0}}
 const pc1=v=>new Intl.NumberFormat(loc(),{maximumFractionDigits:1}).format(Math.abs(v*100))+'%';
@@ -2137,7 +2137,7 @@ function funInf(){
   $('fname').innerHTML=n===1?esc(mn(mPlus(m,-1))+' → '+mn(m)+' '+m.slice(0,4)):`<span>${esc(rg(mPlus(m,-n)))} →</span><span>${esc(rg(m))}</span>`;
   for(const b of $('finp').children)b.setAttribute('aria-pressed',+b.dataset.n===n);$('fprev').dataset.n=n;$('fnext').disabled=m>=c;$('fprev').dataset.m=m;
   const r=Math.abs(q.p)<.0005?0:q.p;
-  $('finf').innerHTML=!q.l.length?`<div class="tile" style="margin-top:0"><p>${ready?tx("Поки що немає що порівнювати. Потрібно хоча б по 2 покупки в тому самому магазині або категорії в обох періодах."):tx("Завантаження…")}</p></div>`:`<div class="tile" style="margin-top:0;gap:2px"><p class="fv ${r>0?'up':r<0?'dn':''}">${r?(r>0?'+':'−')+pc1(r):'0%'}</p><p>${r>0?tx("Ваш кошик подорожчав"):r<0?tx("Ваш кошик подешевшав"):tx("Ваш кошик не змінився")}</p></div><div class="fl">${q.l.slice(0,8).map(x=>`<div class="cr">${ico(x.ic)}<div>${esc(x.n)}<small class="num">${tx("Середній чек:")} ${money(Math.round(x.b))} → ${money(Math.round(x.a))}</small></div><b class="num ${x.p>.0005?'neg':x.p<-.0005?'pos':''}">${Math.abs(x.p)<.0005?'0%':(x.p>0?'+':'−')+pc1(x.p)}</b></div>`).join('')}</div><p class="empty" style="margin:10px 0 0">${tx("Чек росте і тоді, коли ви купуєте більше, а не лише коли дорожчають товари.")}</p>`;
+  $('finf').innerHTML=!q.l.length?`<div class="tile" style="margin-top:0"><p>${ready?tx("Поки що немає що порівнювати. Потрібно хоча б по 2 покупки в тій самій категорії в обох періодах."):tx("Завантаження…")}</p></div>`:`<div class="tile" style="margin-top:0;gap:2px"><p class="fv ${r>0?'up':r<0?'dn':''}">${r?(r>0?'+':'−')+pc1(r):'0%'}</p><p>${r>0?tx("Ваш кошик подорожчав"):r<0?tx("Ваш кошик подешевшав"):tx("Ваш кошик не змінився")}</p></div><div class="fl">${q.l.slice(0,30).map(x=>`<div class="cr">${ico(x.ic)}<div>${esc(x.n)}<small class="num">${tx("Середній чек:")} ${money(Math.round(x.b))} → ${money(Math.round(x.a))}</small></div><b class="num ${x.p>.0005?'neg':x.p<-.0005?'pos':''}">${Math.abs(x.p)<.0005?'0%':(x.p>0?'+':'−')+pc1(x.p)}</b></div>`).join('')}</div><p class="empty" style="margin:10px 0 0">${tx("Чек росте і тоді, коли ви купуєте більше або в іншому магазині, а не лише коли дорожчають товари.")}</p>`;
 }
 const infGo=d=>{const c=today().slice(0,7),k=mPlus($('fprev').dataset.m,d*+$('fprev').dataset.n);inM=k>c?c:k;funInf()};$('fprev').onclick=()=>infGo(-1);$('fnext').onclick=()=>infGo(1);
 $('finp').onclick=e=>{const b=e.target.closest('button');if(!b)return;inN=+b.dataset.n;inM='';funInf();funSet({inf:inN})};
