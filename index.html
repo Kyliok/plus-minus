@@ -161,7 +161,9 @@ label{display:grid;gap:4px;font-weight:500}#amount{font-size:26px;font-weight:70
 #toast{position:fixed;z-index:21;left:50%;bottom:calc(108px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center}
 </style>
 <section class="wrap" id="p-op" role="tabpanel" aria-labelledby="t-op" hidden><div class="stackd">
-<form id="f" autocomplete="off" novalidate>
+<div class="acl" id="opsubs">
+<div class="ai"><h2><button type="button" class="ah" id="l-new" aria-expanded="false" aria-controls="h-new"><span class="al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Нова операція<small class="sb">Витрата, дохід або ціль</small></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<div class="ap" id="h-new" role="region" aria-labelledby="l-new" hidden><form id="f" autocomplete="off" novalidate>
  <h2 id="ft">Нова операція</h2>
  <div class="seg"><button type="button" id="tOut" aria-pressed="true"><em class="ko"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></em>Витрата</button><button type="button" id="tIn" aria-pressed="false"><em class="ki"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M15 17H7V9"/></svg></em>Дохід</button><button type="button" id="tGoal" aria-pressed="false"><em class="kg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></em>Ціль</button></div>
  <label>Рахунок<select id="acc"></select></label>
@@ -176,15 +178,22 @@ label{display:grid;gap:4px;font-weight:500}#amount{font-size:26px;font-weight:70
  <div class="two"><label>Дата<input id="date" type="date"></label><label>Нотатка<input id="note" maxlength="200" placeholder="Необов'язково"></label></div>
  <p id="err" role="alert" hidden></p>
  <div class="act"><button class="main" id="save" disabled>Додати</button><button type="button" id="cancel" hidden>Скасувати</button></div>
-</form>
+</form></div></div>
+<div class="ai"><h2><button type="button" class="ah" id="l-chk" aria-expanded="false" aria-controls="h-chk"><span class="al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></i><span>Чек<small class="sb">Сканувати QR і внести</small></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<div class="ap fun" id="h-chk" role="region" aria-labelledby="l-chk" hidden><h3>Чек</h3><p class="fs">Скануйте QR-код унизу чека, перевірте й підтвердьте.</p>
+ <div id="ckst"><div class="act" style="margin-top:12px"><button type="button" class="main" id="ckgo">Сканувати QR</button><label class="ckfl">Фото чека<input type="file" id="ckf" accept="image/*"></label><button type="button" id="ckn">Без QR</button></div>
+  <div id="ckcam" hidden><video id="ckv" playsinline muted></video><button type="button" id="ckx">Закрити</button></div></div>
+ <p id="ckm" role="status" hidden></p><div id="ckd"></div>
+ </div></div>
+</div>
 <section class="ops" id="uns" hidden></section><section class="ops"><h2>Операції</h2>
  <div class="tools"><input id="q" type="search" aria-label="Пошук" placeholder="Пошук за категорією або нотаткою"><button type="button" id="csv" hidden>Завантажити CSV</button></div>
  <p id="state" class="empty" role="status">Завантаження…</p><div id="list"></div><button type="button" id="more" hidden style="margin-top:16px">Показати ще</button></section>
 </div></section>
 <style>
-.bar{margin-top:20px}.bar .bh{display:flex;justify-content:space-between;gap:12px;font-size:17px}[data-cat]{cursor:pointer}.bb{border-radius:8px}:is(#dsubs,#plsubs){grid-template-columns:repeat(2,minmax(0,1fr))}:is(#dsubs,#plsubs)>.ai{display:contents}:is(#dsubs,#plsubs) h2,:is(#dsubs,#plsubs) .ap{background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:14px}
-:is(#dsubs,#plsubs) h2{order:1;padding:0 14px;border:2px solid transparent}:is(#dsubs,#plsubs) h2:has([aria-expanded=true]){border-color:var(--ink)}:is(#dsubs,#plsubs) .ap{order:2;grid-column:1/-1;padding:16px 18px 22px}
-@media(max-width:520px){#plsubs .sb{display:none}:is(#dsubs,#plsubs){gap:8px}:is(#dsubs,#plsubs) h2{padding:0 6px;font-size:15px}:is(#dsubs,#plsubs) .ah{justify-content:center;padding-inline:0}:is(#dsubs,#plsubs) .al{gap:8px}:is(#dsubs,#plsubs) .al i{width:30px;height:30px}:is(#dsubs,#plsubs) .al i svg{width:18px}:is(#dsubs,#plsubs) .ah>svg{display:none}:is(#dsubs,#plsubs) .ap{padding:14px 12px 20px}}@media(max-width:380px){:is(#dsubs,#plsubs) h2{font-size:14px}}@media(max-width:345px){:is(#dsubs,#plsubs) .al{flex-direction:column;gap:4px;padding-block:4px}}
+.bar{margin-top:20px}.bar .bh{display:flex;justify-content:space-between;gap:12px;font-size:17px}[data-cat]{cursor:pointer}.bb{border-radius:8px}:is(#dsubs,#plsubs,#opsubs){grid-template-columns:repeat(2,minmax(0,1fr))}:is(#dsubs,#plsubs,#opsubs)>.ai{display:contents}:is(#dsubs,#plsubs,#opsubs) h2,:is(#dsubs,#plsubs,#opsubs) .ap{background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:14px}
+:is(#dsubs,#plsubs,#opsubs) h2{order:1;padding:0 14px;border:2px solid transparent}:is(#dsubs,#plsubs,#opsubs) h2:has([aria-expanded=true]){border-color:var(--ink)}:is(#dsubs,#plsubs,#opsubs) .ap{order:2;grid-column:1/-1;padding:16px 18px 22px}
+@media(max-width:520px){:is(#plsubs,#opsubs) .sb{display:none}:is(#dsubs,#plsubs,#opsubs){gap:8px}:is(#dsubs,#plsubs,#opsubs) h2{padding:0 6px;font-size:15px}:is(#dsubs,#plsubs,#opsubs) .ah{justify-content:center;padding-inline:0}:is(#dsubs,#plsubs,#opsubs) .al{gap:8px}:is(#dsubs,#plsubs,#opsubs) .al i{width:30px;height:30px}:is(#dsubs,#plsubs,#opsubs) .al i svg{width:18px}:is(#dsubs,#plsubs,#opsubs) .ah>svg{display:none}:is(#dsubs,#plsubs,#opsubs) .ap{padding:14px 12px 20px}}@media(max-width:380px){:is(#dsubs,#plsubs,#opsubs) h2{font-size:14px}}@media(max-width:345px){:is(#dsubs,#plsubs,#opsubs) .al{flex-direction:column;gap:4px;padding-block:4px}}
 .dt{margin:4px 0 0;font-size:20px}#p-ch .acl{--sf:color-mix(in srgb,var(--ink) 8%,var(--bg))}#p-ch .dl{background:var(--bg)}#p-ch .kinds button:not([aria-pressed=true]){background:var(--bg)}#p-ch .ai{--line:color-mix(in srgb,var(--ink) 22%,var(--bg))}
 .dl{margin:10px 0 4px;padding:2px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));--mute:color-mix(in srgb,var(--ink) 82%,var(--bg));--line:color-mix(in srgb,var(--ink) 24%,var(--bg))}.dl .row:last-child{border-bottom:0}.dl>button{margin:8px 0;background:var(--bg)}.dh{display:flex;align-items:center;gap:10px;margin:20px 0 0;font-size:18px}.pr[aria-expanded=true] span,.bb[aria-expanded=true] .cn{font-weight:700}.bar span{overflow-wrap:anywhere}.bar i{display:block;height:28px;margin-top:4px;background:var(--mint);border-radius:0 6px 6px 0}.bar:first-child i{background:var(--ink)}
 main{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
@@ -262,7 +271,7 @@ main{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 </style>
 <style>
 /* спільна стилістика вкладок: ті самі поверхні, радіуси й відступи, що на першій */
-.acl{max-width:none;gap:12px}.acl>.ai,.ops,.sbox,#f,:is(#dsubs,#plsubs) h2,:is(#dsubs,#plsubs) .ap{border-radius:18px}:is(#dsubs,#plsubs) .ap{padding:clamp(12px,2.6vw,26px)}
+.acl{max-width:none;gap:12px}.acl>.ai,.ops,.sbox,#f,:is(#dsubs,#plsubs,#opsubs) h2,:is(#dsubs,#plsubs,#opsubs) .ap{border-radius:18px}:is(#dsubs,#plsubs,#opsubs) .ap{padding:clamp(12px,2.6vw,26px)}
 .acl>.ai{padding:0 clamp(12px,1.6vw,18px)}.acl .ah{min-height:66px}.acl .ah.nah{min-height:56px}.ap>.card{padding:clamp(16px,2.2vw,24px);border-radius:14px}
 .big{font-size:min(44px,calc(150cqi/var(--n,12)));line-height:1.1;letter-spacing:-.02em;font-weight:700;white-space:nowrap;margin:4px 0}
 .hb{height:12px;border-radius:6px;background:color-mix(in srgb,var(--on) 18%,transparent);overflow:hidden;margin-top:10px}.hb i{display:block;height:100%;border-radius:6px;background:var(--on);transition:width .45s ease}
@@ -298,13 +307,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highli
 main{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;line-height:1.5}input[type=date]::-webkit-date-and-time-value{text-align:start;margin:0}input[type=search]{-webkit-appearance:none;appearance:none}
 #phone .start{margin:0}#phone .act{margin-top:14px;flex-wrap:wrap}#phone .act button{border-radius:12px;flex:1 1 150px}
-:is(#dsubs,#plsubs){grid-template-columns:repeat(3,minmax(0,1fr))}#d-sum .al i,#l-cal .al i{border-color:transparent}
-@media(max-width:620px){:is(#dsubs,#plsubs) .al{flex-direction:column;gap:5px;padding-block:6px;line-height:1.15;text-align:center}:is(#dsubs,#plsubs) .ah{justify-content:center;padding-inline:0}:is(#dsubs,#plsubs) .ah>svg,#plsubs .sb{display:none}:is(#dsubs,#plsubs) h2{font-size:14px;padding:0 4px}}
-@media(min-width:621px) and (max-width:900px){#plsubs .sb{display:none}}
+:is(#dsubs,#plsubs,#opsubs){grid-template-columns:repeat(3,minmax(0,1fr))}#d-sum .al i,#l-cal .al i{border-color:transparent}
+@media(max-width:620px){:is(#dsubs,#plsubs,#opsubs) .al{flex-direction:column;gap:5px;padding-block:6px;line-height:1.15;text-align:center}:is(#dsubs,#plsubs,#opsubs) .ah{justify-content:center;padding-inline:0}:is(#dsubs,#plsubs,#opsubs) .ah>svg,:is(#plsubs,#opsubs) .sb{display:none}:is(#dsubs,#plsubs,#opsubs) h2{font-size:14px;padding:0 4px}}
+@media(min-width:621px) and (max-width:900px){:is(#plsubs,#opsubs) .sb{display:none}}
 /* калькулятор */
 .calc{display:grid;grid-template-columns:repeat(4,44px) minmax(0,1fr);gap:6px;align-items:center;margin-top:-6px}.calc button{padding:0;font-size:20px;border-radius:12px;border-color:transparent;background:var(--bg)}.calc output{text-align:end;font-weight:700;font-size:18px;overflow-wrap:anywhere}
 #amount.lng{font-size:18px;letter-spacing:-.02em;height:57px}
-@media(max-width:345px){:is(#dsubs,#plsubs) h2{font-size:12.500px;padding:0 1px}.cg button b{font-size:11.500px}}
+@media(max-width:345px){:is(#dsubs,#plsubs,#opsubs) h2{font-size:12.500px;padding:0 1px}.cg button b{font-size:11.500px}}
 /* календар */
 .cal{padding:10px}.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#cwd{font-size:13px;text-align:center;color:var(--mute);margin-bottom:4px}
 .cg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-height:58px;padding:5px 0;border:2px solid transparent;border-radius:10px;font-size:15px;line-height:1.15;background:color-mix(in srgb,#c2443b calc(var(--h,0)*1%),color-mix(in srgb,var(--ink) 6%,var(--bg)))}.cg button b{font-size:13px;letter-spacing:-.02em;white-space:nowrap}.cg button b.i{color:light-dark(#1a6a41,#7fdca6)}.themed:not(.dk) .cg button b.i{color:#1a6a41}.themed.dk .cg button b.i{color:#7fdca6}
@@ -328,9 +337,11 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width
 .mst{margin:0 0 14px;padding-left:22px}.mst li{margin-bottom:6px}.mst a{color:inherit;text-decoration:underline;text-underline-offset:3px}#q-mono .act button{border-radius:12px;flex:1}#mcards{display:grid;gap:8px}.mc{background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:10px}.mc header{display:flex;align-items:center;gap:12px}.mc header>div{flex:1}.mc small{display:block;font-size:14px;color:var(--mute)}.mc .df{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}.mc .df span{flex:1 1 180px}
 #dgo{width:100%;min-height:52px;margin-top:12px;border-radius:12px;border-color:transparent;background:#c2443b;color:#fff;font-weight:700}
 #finp{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#finp button{min-height:44px;padding-inline:4px}#fname span{display:block}
-/* круті фішки */
+/* круті фішки: три кнопки в першому ряду, дві в другому */
+#plsubs{grid-template-columns:repeat(6,minmax(0,1fr))}#plsubs h2{grid-column:span 2}#plsubs .ai:nth-child(n+4) h2{grid-column:span 3}
+#opsubs{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;width:100%;min-width:0;margin:0}#opsubs .sb{display:none}#opsubs #f{background:none;padding:0;border-radius:0}
 #opnow{margin-top:8px;min-height:44px;border-radius:12px;font-size:15px}
-.fun>h3{margin:0;font-size:18px}:is(#l-inf,#l-fx,#l-chk) .al i{border-color:transparent}.fun .fs{color:var(--mute);margin-top:2px}.fun .tile{display:grid;gap:12px;margin-top:12px}.fun input:not([type=checkbox]),.fun select{border-radius:12px}
+.fun>h3{margin:0;font-size:18px}:is(#l-inf,#l-fx,#l-new,#l-chk) .al i{border-color:transparent}.fun .fs{color:var(--mute);margin-top:2px}.fun .tile{display:grid;gap:12px;margin-top:12px}.fun input:not([type=checkbox]),.fun select{border-radius:12px}
 .fun .fv{font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}.fun .fv.up,.fun .neg{color:var(--err)}.fun .fv.dn,.fun .pos{color:light-dark(#1a6a41,#7fdca6)}.themed:not(.dk) .fun :is(.dn,.pos){color:#1a6a41}.themed.dk .fun :is(.dn,.pos){color:#7fdca6}
 .fl{display:grid;gap:8px;margin-top:8px}.fl .cr{background:var(--bg);border:0;border-radius:12px;padding:9px 12px;gap:12px;flex-wrap:nowrap}.fl .cr>div{flex:1 1 0}.fl .cr>b{white-space:nowrap}.fl .tile{margin-top:0}.fl .tile p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}.fl .tile h3{margin:0;font-size:17px}
 #h-chk>.act{margin-top:12px}#h-chk .act{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#h-chk .act>*{min-height:48px;border-radius:12px;margin:0}.ckfl{display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:var(--bg);padding:8px;cursor:pointer;position:relative}.ckfl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.ckfl:focus-within{outline:3px solid var(--focus,var(--mint));outline-offset:2px}
@@ -341,11 +352,11 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width
 .opts .pr{display:flex;align-items:center;gap:10px}.opts .pr em:not(.ci){flex:1;font-style:normal}.opts .pr em small{display:block;font-size:14px;color:var(--mute)}.cv{flex:none;transition:transform .2s ease}[aria-expanded=true]>.cv{transform:rotate(180deg)}
 #rsc .pr.has{background:var(--ink);color:var(--bg)}#rsc .sbg{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:14px;border:2px solid var(--ink)}#rsc .pr[aria-expanded=true]{border-color:var(--ink)}
 @media(max-width:400px){:is(#cl-out,#cl-in) .cr:not(:has(input)){flex-wrap:nowrap;gap:4px}:is(#cl-out,#cl-in) .cr:not(:has(input))>div{flex:1 1 0;margin-inline-start:4px}:is(#cl-out,#cl-in) .cr:not(:has(input)) .ic{width:40px}}@media(max-width:345px){:is(#cl-out,#cl-in) .cr:not(:has(input)) .ic{width:35px}:is(#cl-out,#cl-in) .cr>div{font-size:15px}:is(#cl-out,#cl-in) .cr .ci{width:28px;height:28px}.nest{padding:0 10px}}
-@media(min-width:621px) and (max-width:860px){:is(#dsubs,#plsubs) .ah>svg{display:none}}
+@media(min-width:621px) and (max-width:860px){:is(#dsubs,#plsubs,#opsubs) .ah>svg{display:none}}
 .cr.sb1{margin-left:16px;padding-left:12px;border-left:2px solid var(--line)}.cr.sb1 .ci,.opts .sb1 .ci{width:28px;height:28px}.opts button.sb1{padding-left:34px}.cpl{flex:1 1 100%!important;font-size:15px}.cpl select{border-radius:12px}.san input{flex:1 1 130px}
 #p-pl .br.sb1{margin-left:18px}.sbs{margin:10px 0 0;padding-top:4px;border-top:1px solid var(--line)}.sbs>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:5px 0}.sbs .ci{width:28px;height:28px}.sbs b{white-space:nowrap}.sbs small{text-align:end;color:var(--mute);font-size:14px}.sbs span{overflow-wrap:anywhere}
 /* категорії магазинів */
-#p-op .stackd{grid-template-rows:auto}@media(min-width:960px){#p-op .stackd{grid-template-rows:auto 1fr}#f{grid-row:1/3}#p-op .stackd:not(:has(#uns:not([hidden]))){grid-template-rows:auto}#p-op .stackd:not(:has(#uns:not([hidden]))) #f{grid-row:1}}
+#p-op .stackd{grid-template-rows:auto}@media(min-width:960px){#p-op .stackd{grid-template-rows:auto 1fr}#opsubs{grid-row:1/3}#p-op .stackd:not(:has(#uns:not([hidden]))){grid-template-rows:auto}#p-op .stackd:not(:has(#uns:not([hidden]))) #opsubs{grid-row:1}}
 .row button.cb.cb{background:none;border:0;padding:2px 0;min-height:32px;font-size:16px;text-align:start;display:inline-flex;align-items:center;gap:4px;overflow-wrap:anywhere}.cb svg{flex:none;color:var(--mute)}
 #uns .sg{margin-top:10px}#uns .cr{flex-wrap:nowrap}#uns .cr button,#rul .cr button{border-color:transparent;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:12px;font-size:15px}
 #rul{display:grid;gap:8px;margin-bottom:8px}#rul .cr{background:var(--bg);border:0;border-radius:12px;padding:9px 12px;gap:10px;flex-wrap:nowrap}#rnew{width:100%;min-height:52px;border:1px dashed color-mix(in srgb,var(--ink) 45%,var(--bg));border-radius:12px}
@@ -404,12 +415,6 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  </div></div>
 <div class="ai"><h2><button type="button" class="ah" id="l-fx" aria-expanded="false" aria-controls="h-fx"><span class="al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg></i><span>Курс<small class="sb">Виграш чи збиток</small></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
 <div class="ap fun" id="h-fx" role="region" aria-labelledby="l-fx" hidden><h3>Виграш чи збиток від курсу</h3><p class="fs">Скільки гривень додала або забрала зміна курсу.</p><div id="ffx"></div>
- </div></div>
-<div class="ai"><h2><button type="button" class="ah" id="l-chk" aria-expanded="false" aria-controls="h-chk"><span class="al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM14 8h2v2M8 14h2v2M14 14h2v2h-2z"/></svg></i><span>Чек<small class="sb">Сканувати QR і внести</small></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
-<div class="ap fun" id="h-chk" role="region" aria-labelledby="l-chk" hidden><h3>Чек</h3><p class="fs">Скануйте QR-код унизу чека, перевірте й підтвердьте.</p>
- <div id="ckst"><div class="act" style="margin-top:12px"><button type="button" class="main" id="ckgo">Сканувати QR</button><label class="ckfl">Фото чека<input type="file" id="ckf" accept="image/*"></label><button type="button" id="ckn">Без QR</button></div>
-  <div id="ckcam" hidden><video id="ckv" playsinline muted></video><button type="button" id="ckx">Закрити</button></div></div>
- <p id="ckm" role="status" hidden></p><div id="ckd"></div>
  </div></div>
 </div>
 </section>
@@ -492,7 +497,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  <button type="button" id="dgo" disabled>Стерти всі дані</button><p id="dms" role="status" style="margin-top:10px" hidden></p>
 </div></div>
 </div>
-<p class="by" lang="en">Created by Kyliok<br>Version 1.2.2</p>
+<p class="by" lang="en">Created by Kyliok<br>Version 1.2.4</p>
 </section>
 <dialog id="rs" aria-labelledby="rsh"><form method="dialog" id="rsf" novalidate>
  <header><h2 id="rsh"></h2><button type="button" id="rsx" aria-label="Закрити">×</button></header>
@@ -1161,7 +1166,8 @@ const DICT=[
 ["Не бачу товарів із цінами. Перевірте текст або виберіть одну категорію на весь чек.","Не вижу товаров с ценами. Проверьте текст или выберите одну категорию на весь чек.","I can’t see items with prices. Check the text or choose one category for the whole receipt."],
 ["Чек внесено:","Чек внесён:","Receipt added:"],
 ["Не вдалося відкрити сканер. Перевірте інтернет і спробуйте ще раз.","Не удалось открыть сканер. Проверьте интернет и попробуйте ещё раз.","The scanner didn’t open. Check the internet and try again."],
-["Не читається? Розправте чек, додайте світла або зробіть фото.","Не читается? Расправьте чек, добавьте света или сделайте фото.","Not reading? Flatten the receipt, add light or take a photo."]
+["Не читається? Розправте чек, додайте світла або зробіть фото.","Не читается? Расправьте чек, добавьте света или сделайте фото.","Not reading? Flatten the receipt, add light or take a photo."],
+["Витрата, дохід або ціль","Расход, доход или цель","Expense, income or goal"]
 ];
 const LANGS=[['uk','Українська','uk-UA'],['ru','Русский','ru-RU'],['en','English','en-GB']],DM={ru:new Map(DICT.map(d=>[d[0],d[1]])),en:new Map(DICT.map(d=>[d[0],d[2]]))};
 let lang='uk',nf,nf0,nfc;
@@ -1244,7 +1250,7 @@ $('dsubs').addEventListener('click',e=>{const b=e.target.closest('.ah');if(!b)re
 try{goDia(localStorage.getItem('dia')??'out',false)}catch(e){goDia('out',false)}
 const go=(t,save=true)=>{if(t==='fun')t='pl';if(t==='ci'){t='ch';goDia('in',save)}tab=TABS.includes(t)?t:'acc';for(const k of TABS){const on=k===tab;$('p-'+k).hidden=!on;$('t-'+k).setAttribute('aria-selected',on);$('t-'+k).tabIndex=on?0:-1}$('strip').hidden=tab==='set';if(tab==='acc'){if($('strip').parentNode!==$('slot'))$('slot').append($('strip'))}else if($('strip').parentNode===$('slot'))$('accbox').after($('strip'));$('accbox').hidden=tab!=='acc';$('fsel').hidden=!accs.length||tab==='acc';$('strip').classList.toggle('lite',tab==='pl'||tab==='op');$('fab').hidden=tab==='op';if(save)try{localStorage.setItem('tab',tab)}catch(e){}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.id.slice(2));scrollTo(0,0)}};
-$('fab').onclick=()=>{go('op');scrollTo(0,0);if(matchMedia('(hover:hover)').matches)$('amount').focus({preventScroll:true});else $('t-op').focus({preventScroll:true})};
+$('fab').onclick=()=>{go('op');goOp('new');scrollTo(0,0);if(matchMedia('(hover:hover)').matches)$('amount').focus({preventScroll:true});else $('t-op').focus({preventScroll:true})};
 $('tabs').onkeydown=e=>{const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();go(TABS[(TABS.indexOf(tab)+n+TABS.length)%TABS.length]);$('t-'+tab).focus()}};
 const ICON={tag:["Ярлик",'<path d="M3 11.500V4h7.500L21 14.500 13.500 22z"/><path d="M7.500 8.500h.01"/>'],cart:["Кошик",'<path d="M3 4h2.500L8 15h10l2.200-8H6.200"/><circle cx="9" cy="19" r="1.300"/><circle cx="17" cy="19" r="1.300"/>'],fork:["Їжа",'<path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18M18 21V3c-2.500 1-3.500 4-3.500 9H18"/>'],cup:["Чашка",'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.500h1.500a2.300 2.300 0 0 1 0 4.600H17M8.500 3.500v2M12.500 3.500v2"/>'],bus:["Автобус",'<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 20v-3M16 20v-3M8.500 14h.01M15.500 14h.01"/>'],car:["Авто",'<path d="M4 17v-5l2-5.500h12l2 5.500v5zM4 12h16M7 20v-3M17 20v-3"/>'],fuel:["Пальне",'<path d="M5 20V5h8v15M3.500 20h11M13 10h2.500v6a1.700 1.700 0 0 0 3.400 0V9L16 6M7.500 9h3"/>'],plane:["Подорож",'<path d="M3 11.500L21 3l-6 18-4-7.500zM11 13.500L21 3"/>'],home:["Дім",'<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>'],bolt:["Комунальні",'<path d="M13 3L5 14h6l-1 7 9-11.500h-6.500z"/>'],wifi:["Інтернет",'<path d="M3 9.500a13.500 13.500 0 0 1 18 0M6.500 13a8.500 8.500 0 0 1 11 0M9.800 16.500a3.800 3.800 0 0 1 4.400 0M12 20h.01"/>'],phone:["Телефон",'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'],tools:["Ремонт",'<path d="M14.500 9.500L5 19M20 6.500a4 4 0 0 1-5.500 4 4 4 0 0 1 4-6.500l-2 2.500 1.500 1.500z"/>'],book:["Книга",'<path d="M5 17.500V6a2.500 2.500 0 0 1 2.500-2.500H19v17H7.500a2.500 2.500 0 0 1 0-5H19"/>'],cap:["Навчання",'<path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 2.500 9 2.500 12 0v-4.500"/>'],heart:["Серце",'<path d="M12 20C6 15.500 3 12.500 3 9a4.500 4.500 0 0 1 9-1.200A4.500 4.500 0 0 1 21 9c0 3.500-3 6.500-9 11z"/>'],pill:["Ліки",'<path d="M10.500 20.200l9.700-9.700a4.700 4.700 0 0 0-6.700-6.700l-9.700 9.700a4.700 4.700 0 0 0 6.700 6.700zM8.700 8.700l6.600 6.600"/>'],sport:["Спорт",'<path d="M3 10v4M6.500 7v10M17.500 7v10M21 10v4M6.500 12h11"/>'],shirt:["Одяг",'<path d="M8.500 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5.500-3a3.500 3.500 0 0 1-7 0z"/>'],cut:["Краса",'<circle cx="6" cy="6.500" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><path d="M8 8l12 9.500M8 16L20 6.500"/>'],game:["Ігри",'<rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15 11h.01M17.500 14h.01"/>'],music:["Музика",'<circle cx="7" cy="18" r="2.500"/><circle cx="17" cy="16" r="2.500"/><path d="M9.500 18V6l10-2v12"/>'],paw:["Тварини",'<path d="M12 12.500c-2.800 0-5 2.700-5 5 0 1.600 1.300 2.500 2.700 2.500.9 0 1.500-.4 2.300-.4s1.400.4 2.300.4c1.400 0 2.700-.9 2.700-2.500 0-2.300-2.200-5-5-5z"/><circle cx="5.500" cy="11" r="1.500"/><circle cx="9.500" cy="6.500" r="1.500"/><circle cx="14.500" cy="6.500" r="1.500"/><circle cx="18.500" cy="11" r="1.500"/>'],people:["Родина",'<circle cx="9" cy="8" r="3.300"/><path d="M3 20c0-3.700 2.500-5.500 6-5.500s6 1.800 6 5.500M15.500 5a3.300 3.300 0 0 1 0 6M17.500 14.800c2.200.7 3.500 2.400 3.500 5.200"/>'],gift:["Подарунок",'<rect x="4" y="11" width="16" height="9.500"/><path d="M3 7.500h18V11H3zM12 7.500v13M12 7.500C9 7.500 7 3.500 9.500 3.500S12 7.500 12 7.500zM12 7.500c3 0 5-4 2.500-4S12 7.500 12 7.500z"/>'],card:["Картка",'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.500h18M15.500 15H18"/>'],case:["Робота",'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>'],bank:["Банк",'<path d="M3 9l9-5 9 5zM5.500 9v8.500M10 9v8.500M14 9v8.500M18.500 9v8.500M3 20h18"/>'],grow:["Зростання",'<path d="M3.500 17l5.500-5.500 4 4L20.500 7M15 7h5.500v5.500"/>'],back:["Повернення",'<path d="M9 5.500L4 10.500l5 5M4 10.500h10.500a5 5 0 0 1 0 10H11"/>'],star:["Зірка",'<path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.8z"/>'],leaf:["Природа",'<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>'],plus:['','<path d="M12 5v14M5 12h14"/>'],person:['','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.200 3.500-6.500 8-6.500s8 2.300 8 6.500"/>'],goal:['','<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>']};
 const STDI={out:['cart','bus','home','cap','cup','heart','game','shirt'],in:['card','book','case','gift','back']};
@@ -1420,7 +1426,10 @@ function drawWeek(){
   $('wfor').hidden=!sel;$('wfor').textContent=sel?(tx("Рахунок:")+" ")+accName(sel):'';
 }
 let goals=[],gcol=null,gready=false,gE=null,gAdd=false,gT=null,gsv='',srvP={},locP={},bcol=null,bready=false,bmon=today().slice(0,7),bkey='',bq=Promise.resolve(),pl='';
-const PLS=['goal','bud','cal','inf','fx','chk'];
+const PLS=['goal','bud','cal','inf','fx'];
+// у «Транзакціях» відкрито щось одне: нова операція або чек
+let opk='';const goOp=k=>{opk=k==='new'||k==='chk'?k:'';for(const x of ['new','chk']){const on=x===opk;slide($('h-'+x),on);$('l-'+x).setAttribute('aria-expanded',on)}};goOp('new');
+$('opsubs').addEventListener('click',e=>{const b=e.target.closest('.ah');if(!b)return;const k=b.id.slice(2);goOp(k===opk?'':k);b.scrollIntoView({block:'nearest'})});
 const goPl=k=>{pl=PLS.includes(k)?k:'';for(const x of PLS){const on=x===pl;slide($('h-'+x),on);$('l-'+x).setAttribute('aria-expanded',on)}};
 goPl('goal');
 $('plsubs').addEventListener('click',e=>{const b=e.target.closest('.ah');if(!b)return;const k=b.id.slice(2);goPl(k===pl?'':k);b.scrollIntoView({block:'nearest'})});
@@ -1667,7 +1676,7 @@ function drawForm(){
   $('chips').innerHTML=CL.filter(c=>!c.par).map(c=>{const k=CL.filter(q=>q.par===c.id);if(!k.length)return del(c,chip(c));const on=catPop===c.id,cur=k.find(q=>q.name===$('cat').value);
     return del(c,`<button type="button" class="pr" data-po="${esc(c.id)}" aria-expanded="${on}">${ico(c.icon)}<em>${esc(c.name)}${!on&&cur?`<small>${esc(cur.name)}</small>`:!on&&$('cat').value===c.name?`<small>${tx("Без підкатегорії")}</small>`:''}</em>${CHV}</button>`)+(on?chip(c,1,tx("Без підкатегорії"))+k.map(q=>del(q,chip(q,1))).join(''):'')}).join('')+(ccol&&cready?("<button type=\"button\" class=\"new\" data-n>+ "+tx("Нова категорія")+"</button>"):'');
   $('newc').hidden=!adding||gm;$('ncl').textContent=type==='in'?tx("Нова категорія надходжень"):tx("Нова категорія витрат");
-  $('ft').textContent=edit?tx("Зміна операції"):tx("Нова операція");$('save').textContent=edit?tx("Зберегти"):tx("Додати");$('cancel').hidden=!edit;
+  $('ft').hidden=!edit;$('ft').textContent=edit?tx("Зміна операції"):tx("Нова операція");$('save').textContent=edit?tx("Зберегти"):tx("Додати");$('cancel').hidden=!edit;
 }
 function shown(){
   const q=$('q').value.trim().toLowerCase();
@@ -1772,7 +1781,7 @@ $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b||!col)return;
   const x=items.find(i=>i.id===(b.dataset.e||b.dataset.d));if(!x)return;
   if(b.dataset.e){
-    go('op');edit=x.id;gm=!!x.gid;type=gm?'out':x.type;if(gm){fg=x.gid;$('fdir').value=x.type}acc=accOf(x);rtouched=false;$('cur').value=x.cur;drawAcc();touched=true;$('amount').value=dec(x.amount);$('cat').value=gm?'':x.cat;$('date').value=x.date;$('note').value=x.note;
+    go('op');goOp('new');edit=x.id;gm=!!x.gid;type=gm?'out':x.type;if(gm){fg=x.gid;$('fdir').value=x.type}acc=accOf(x);rtouched=false;$('cur').value=x.cur;drawAcc();touched=true;$('amount').value=dec(x.amount);$('cat').value=gm?'':x.cat;$('date').value=x.date;$('note').value=x.note;
     err('');drawForm();drawConv();$('f').scrollIntoView({block:'start'});$('amount').focus({preventScroll:true});
   }else{
     b.disabled=true;
@@ -2251,7 +2260,7 @@ $('ckf').onchange=async()=>{
   if(t)cStart(t);else cSay(tx("QR на фото не знайдено. Зніміть його ближче й без відблисків."))};
 $('ckn').onclick=()=>{cSay('');camOff();C={key:'m'+Date.now(),qr:0,url:'',id:'',fn:'',sum:0,date:today(),time:new Date().toTimeString().slice(0,8),shop:'',pay:'',acc:'',items:[],rc:'',hp:0};cSave();drawChk(true);$('ckt')?.focus()};
 function drawChk(f){
-  if(cProf!==prof){cProf=prof;C=cLoad();cSay('');f=true}
+  if(cProf!==prof){cProf=prof;C=cLoad();cSay('');f=true;if(C)goOp('chk')}
   if(!f&&$('ckd').contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   $('ckst').hidden=!!C;if(!C||!cready||!aready){$('ckd').innerHTML='';return}
   const s=cSplit(),l=catsOf('out'),nm=c=>l.find(k=>k.id===c)?.lbl||tx("Без категорії"),mo=cMono(),dup=C.key&&raw.some(x=>x.rk===C.key),A=cAccs();
