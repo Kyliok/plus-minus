@@ -461,7 +461,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
   <p class="empty" style="margin:8px 0 12px">Токен зберігається лише на цьому телефоні. У резервну копію він не потрапляє, нікому його не надсилайте.</p>
   <div class="act"><button type="button" class="main" id="mcon">Підключити</button></div></div>
  <div id="myes" hidden><h3 class="ch3" style="margin-top:4px">Картки</h3><p class="empty" style="margin:0 0 8px">Виберіть, на який рахунок записувати операції кожної картки.</p>
-  <label id="mfl" style="margin-bottom:10px">Узяти операції<select id="mfrom"><option value="d">із сьогодні</option><option value="m">з початку місяця</option><option value="31">за останні 31 день</option></select></label>
+  <label id="mfl" style="margin-bottom:10px">Узяти операції<select id="mfrom"><option value="d">із сьогодні</option><option value="m">з початку місяця</option><option value="31">за останні 31 день</option><option value="92">за 3 місяці</option><option value="183">за пів року</option><option value="365">за рік</option><option value="730">за 2 роки</option></select></label><p class="empty" id="mfn" style="margin:0 0 10px" hidden></p>
   <div id="mcards"></div><p id="mst" role="status" style="margin:10px 0"></p>
   <div class="act"><button type="button" class="main" id="msync">Оновити зараз</button><button type="button" id="moff">Відключити</button></div></div>
  <p id="merr" role="alert" style="color:var(--err);margin-top:10px" hidden></p>
@@ -484,7 +484,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,560px);max-width:non
  <button type="button" id="dgo" disabled>Стерти всі дані</button><p id="dms" role="status" style="margin-top:10px" hidden></p>
 </div></div>
 </div>
-<p class="by" lang="en">Created by Kyliok<br>Version 1.1.5</p>
+<p class="by" lang="en">Created by Kyliok<br>Version 1.1.6</p>
 </section>
 <dialog id="rs" aria-labelledby="rsh"><form method="dialog" id="rsf" novalidate>
  <header><h2 id="rsh"></h2><button type="button" id="rsx" aria-label="Закрити">×</button></header>
@@ -1100,7 +1100,15 @@ const DICT=[
 ["Період для порівняння","Период для сравнения","Period to compare"],
 ["Місяць","Месяц","Month"],
 ["Пів року","Полгода","6 months"],
-["Рік","Год","Year"]
+["Рік","Год","Year"],
+["за 3 місяці","за 3 месяца","from the last 3 months"],
+["за пів року","за полгода","from the last 6 months"],
+["за рік","за год","from the last year"],
+["за 2 роки","за 2 года","from the last 2 years"],
+["Ще приблизно хвилин:","Осталось примерно минут:","Minutes left, roughly:"],
+["Не закривайте програму. Якщо закриєте, завантаження продовжиться наступного разу.","Не закрывайте программу. Если закроете, загрузка продолжится в следующий раз.","Keep the app open. If you close it, loading continues next time."],
+["Банк віддає по одному місяцю за хвилину, тож це приблизно хвилин на картку:","Банк отдаёт по одному месяцу за минуту, поэтому это примерно минут на карту:","The bank gives one month per minute, so minutes per card, roughly:"],
+["Завантажую давніші операції:","Загружаю более старые операции:","Loading older transactions:"]
 ];
 const LANGS=[['uk','Українська','uk-UA'],['ru','Русский','ru-RU'],['en','English','en-GB']],DM={ru:new Map(DICT.map(d=>[d[0],d[1]])),en:new Map(DICT.map(d=>[d[0],d[2]]))};
 let lang='uk',nf,nf0,nfc;
@@ -2106,6 +2114,7 @@ const mGet=async(p,n=0)=>{
   if(q.status===429&&n<3){M.rs=Date.now();const P=prof;await mWait(P);M.rs=Date.now();return mGet(p,n+1)}
   if(q.status===429)throw tx("monobank просить зачекати хвилину. Спробуйте ще раз трохи згодом.");
   if(q.status===401||q.status===403)throw tx("monobank не прийняв токен. Перевірте його або створіть новий.");
+  if(q.status===400)throw {old:1};
   if(!q.ok)throw tx("monobank зараз не відповідає. Спробуйте пізніше.");
   return q.json()};
 const mCards=j=>(Array.isArray(j.accounts)?j.accounts:[]).filter(a=>a&&typeof a.id==='string'&&MCUR[a.currencyCode]).map(a=>({id:a.id,type:String(a.type||''),pan:String(a.maskedPan?.[0]||a.iban||'').slice(-4),cur:MCUR[a.currencyCode],lim:+a.creditLimit||0,bal:(+a.balance||0)-(+a.creditLimit||0)}));
@@ -2121,7 +2130,7 @@ const mBank=id=>{const l=M.cards.filter(c=>M.map[c.id]?.acc===id);return l.lengt
 function drawMono(){
   if(!window.plusLocal)return;$('monos').hidden=false;
   if(mProf!==prof){mProf=prof;clearTimeout(mTimer);M=mLoad();mMsg='';mDraw='';mLast=0;$('mtok').value='';mErr('')}
-  $('mno').hidden=!!M;$('myes').hidden=!M;if(!M)return;
+  $('mno').hidden=!!M;$('myes').hidden=!M;if(!M)return;if(M.opt&&document.activeElement!==$('mfrom'))$('mfrom').value=M.opt;mNote();
   if(aready&&ready)for(const k in M.map)if(!accList().some(a=>a.id===M.map[k].acc)){delete M.map[k];mSave()}
   $('msync').disabled=mBusy||!Object.keys(M.map).length;
   $('mst').textContent=mMsg||(ready&&aready&&!Object.keys(M.map).length?tx("Операції ще не записуються: виберіть рахунок під карткою."):M.at?(M.got===undefined?'':tx("Банк передав операцій:")+' '+M.got+', '+tx("додано нових:")+' '+M.add+'. ')+tx("Останнє оновлення:")+' '+new Date(M.at).toLocaleString(loc(),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. '+tx("Наступне автоматичне о")+' '+new Date(M.at+4*36e5).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})+'.':'');
@@ -2141,9 +2150,12 @@ $('mcards').onchange=async e=>{
     mSave();
   }catch(z){toast(why(z))}
   mDraw='';drawMono();if(v&&M.map[id]&&!M.map[id].last)mSync()};
-const mFrom=()=>{const w=$('mfrom').value,t=new Date(),d=w==='31'?new Date(+t-31*864e5):w==='m'?new Date(t.getFullYear(),t.getMonth(),1):new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.floor(d/1000)};
-$('mfrom').onchange=()=>{if(!M)return;const a=mFrom();let ch=false;for(const k in M.map)if(a<M.map[k].from){M.map[k].from=a;M.map[k].last=0;ch=true}if(ch){mSave();mLast=Date.now();mSync()}};
-const mWait=async(P)=>{for(;;){if(prof!==P||!M)throw 0;const w=M.rs+MGAP-Date.now();if(w<=0)return;mSay(tx("Чекаю дозволу monobank, секунд:")+' '+Math.ceil(w/1000));await new Promise(r=>setTimeout(r,Math.min(w,1000)))}};
+const mFrom=()=>{const w=$('mfrom').value,t=new Date(),d=+w?new Date(+t-w*864e5):w==='m'?new Date(t.getFullYear(),t.getMonth(),1):new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.floor(d/1000)};
+// m.from — звідки потрібні операції, m.lo — звідки вони вже є; старіше довантажуємо частинами від новіших до давніших
+const mNeed=c=>{const m=M.map[c.id];return m&&m.last&&(m.lo??m.from)>m.from+60},mSteps=()=>M?M.cards.reduce((t,c)=>t+(mNeed(c)?Math.ceil(((M.map[c.id].lo??M.map[c.id].from)-M.map[c.id].from)/(31*MDAY)):0),0):0;
+const mNote=()=>{const n=mSteps()||(+$('mfrom').value>31&&!Object.values(M.map).some(m=>m.last)?Math.ceil(+$('mfrom').value/31):0);$('mfn').hidden=!n;if(n)$('mfn').textContent=mSteps()?tx("Ще приблизно хвилин:")+' '+n+'. '+tx("Не закривайте програму. Якщо закриєте, завантаження продовжиться наступного разу."):tx("Банк віддає по одному місяцю за хвилину, тож це приблизно хвилин на картку:")+' '+n+'.'};
+$('mfrom').onchange=()=>{if(!M)return;M.opt=$('mfrom').value;const a=mFrom();for(const k in M.map){const m=M.map[k];if(!m.last){m.from=a;continue}m.lo=m.lo??m.from;m.from=Math.min(a,m.lo)}mSave();mNote();if(mSteps()){mLast=Date.now();mSync()}};
+const mWait=async(P)=>{for(;;){if(prof!==P||!M)throw 0;const w=M.rs+MGAP-Date.now();if(w<=0)return;mSay(tx("Чекаю дозволу monobank, секунд:")+' '+Math.ceil(w/1000));mNote();await new Promise(r=>setTimeout(r,Math.min(w,1000)))}};
 const mId=t=>'mono-'+String(t.id).replace(/[^\w-]/g,'_');
 async function mPut(c,m,t){
   const id=mId(t),old=raw.find(x=>x.id===id),amount=Math.abs(Math.round(+t.amount)),at=t.time*1000;if(!t.id||!amount||!Number.isFinite(at))return 0;
@@ -2162,32 +2174,42 @@ async function mPut(c,m,t){
   return 1}
 async function mSync(){
   if(mBusy||!M||!ready||!aready||!cready||!col||!navigator.onLine)return;
-  const P=prof;mBusy=true;mErr('');let n=0,got=0,did=false;drawMono();
+  const P=prof;mBusy=true;mErr('');let n=0,got=0,did=false,wl=null;drawMono();
+  // один проміжок до 31 дня, по 500 операцій у відповіді
+  const part=async(c,m,a,b,now)=>{let to=b;for(;;){
+    await mWait(P);const old=!now;mSay(old?tx("Завантажую давніші операції:")+' '+new Date(a*1000).toLocaleDateString(loc(),{month:'long',year:'numeric'})+', '+mName(c):tx("Отримую операції:")+' '+mName(c));M.rs=Date.now();mSave();
+    const j=await mGet(`/personal/statement/${encodeURIComponent(c.id)}/${a}/${to}`);if(prof!==P||!M)throw 0;if(!Array.isArray(j))throw tx("monobank зараз не відповідає. Спробуйте пізніше.");
+    got+=j.length;if(now&&to===b&&j[0]&&Number.isFinite(j[0].balance))c.bal=j[0].balance-c.lim;
+    // давні операції вже враховано в теперішньому залишку, тому зсуваємо початкову суму, а не залишок
+    const ac=()=>accList().find(k=>k.id===m.acc),b0=old&&ac()?balance(ac()):null;let k=0;
+    try{for(const t of [...j].sort((x,y)=>x.time-y.time)){if(prof!==P)throw 0;k+=await mPut(c,m,t)}}
+    finally{if(k&&b0!==null&&prof===P){const x=ac(),d=x?balance(x)-b0:0;if(d)await acol.doc(x.id).set({name:x.name,start:x.start-d,cur:x.cur,at:x.at})}}
+    n+=k;if(j.length<500)return;const mn=Math.min(...j.map(t=>t.time));if(mn>=to||mn<=a)return;to=mn}};
   try{
-    // найдавніше оновлена картка перша; картку, додану під час очікування, теж підхопимо
+    // спершу свіже для всіх карток (найдавніше оновлена перша), потім історія; картку, додану під час очікування, теж підхопимо
     const l=[];for(;;){
-      const c=M.cards.filter(c=>M.map[c.id]&&!l.includes(c)&&(!M.map[c.id].last||M.map[c.id].last<Date.now()/1000-(mHand?0:90))).sort((a,b)=>M.map[a.id].last-M.map[b.id].last)[0];if(!c)break;l.push(c);did=true;
-      const m=M.map[c.id],end=Math.floor(Date.now()/1000);let a=Math.max(m.from,m.last?m.last-3*MDAY:0);
-      // довгий проміжок ділимо на частини по 31 дню, по 500 операцій у відповіді
-      while(a<=end){let b=Math.min(end,a+31*MDAY),to=b;
-        for(;;){
-          await mWait(P);mSay(tx("Отримую операції:")+' '+mName(c));M.rs=Date.now();mSave();
-          const j=await mGet(`/personal/statement/${encodeURIComponent(c.id)}/${a}/${to}`);if(prof!==P||!M)throw 0;if(!Array.isArray(j))throw tx("monobank зараз не відповідає. Спробуйте пізніше.");
-          got+=j.length;if(b===end&&to===b&&j[0]&&Number.isFinite(j[0].balance))c.bal=j[0].balance-c.lim;
-          for(const t of [...j].sort((x,y)=>x.time-y.time)){if(prof!==P)throw 0;n+=await mPut(c,m,t)}
-          if(j.length<500)break;const mn=Math.min(...j.map(t=>t.time));if(mn>=to||mn<=a)break;to=mn}
-        m.last=b;if(M.map[c.id])M.map[c.id].last=b;mSave();if(b===end)break;a=b}
+      const c=M.cards.filter(c=>M.map[c.id]&&!l.includes(c)&&(!M.map[c.id].last||M.map[c.id].last<Date.now()/1000-(mHand?0:90))).sort((a,b)=>M.map[a.id].last-M.map[b.id].last)[0];
+      if(c){l.push(c);did=true;
+        const m=M.map[c.id],end=Math.floor(Date.now()/1000);let a=m.last?Math.max(m.lo??m.from,m.last-3*MDAY):Math.max(m.from,end-31*MDAY);if(!m.last)m.lo=a;
+        while(a<=end){const b=Math.min(end,a+31*MDAY);await part(c,m,a,b,b===end);m.last=b;const w=M.map[c.id];if(w&&w!==m){w.last=b;w.lo=m.lo}mSave();if(b===end)break;a=b}
+        continue}
+      for(const c of M.cards){const m=M.map[c.id];if(m?.fresh&&mBank(m.acc)!==null){await mAlign(m.acc);for(const k in M.map)if(M.map[k].acc===m.acc)M.map[k].fresh=false}}
+      const h=M.cards.filter(mNeed).sort((a,b)=>M.map[b.id].lo-M.map[a.id].lo)[0];if(!h)break;
+      did=true;if(!wl)try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+      const m=M.map[h.id],b=m.lo,a=Math.max(m.from,b-31*MDAY);
+      try{await part(h,m,a,b,false);const w=M.map[h.id];if(w)w.lo=a}catch(e){if(!e?.old)throw e;const w=M.map[h.id];if(w)w.from=w.lo}
+      mSave();mDraw='';draw()
     }
-    for(const c of M.cards){const m=M.map[c.id];if(m?.fresh&&mBank(m.acc)!==null){await mAlign(m.acc);for(const k in M.map)if(M.map[k].acc===m.acc)M.map[k].fresh=false}}
     if(did){M.at=Date.now();M.got=got;M.add=n}const lim=Date.now()/1000-60*MDAY;for(const k in M.seen)if(M.seen[k]<lim)delete M.seen[k];mSave();mMsg='';
     if(n)toast(tx("monobank: додано операцій")+' '+n);
-  }catch(e){if(e!==0){mErr(typeof e==='string'?e:why(e));mMsg=''}if(M&&prof===P)mSave()}
+  }catch(e){if(e!==0){mErr(typeof e==='string'?e:e?.old?tx("monobank зараз не відповідає. Спробуйте пізніше."):why(e));mMsg=''}if(M&&prof===P)mSave()}
+  try{await wl?.release()}catch(e){}
   mBusy=false;mHand=false;mLast=Date.now();mDraw='';draw();
 }
 $('msync').onclick=()=>{mHand=true;mSync()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M&&!mBusy&&Date.now()-mLast>2*6e4&&Object.keys(M.map).length)mSync()});
 // поки програма відкрита: кожні 4 години; після невдалої спроби пробуємо ще раз за 5 хвилин
-const MEV=4*36e5;setInterval(()=>{if(!document.hidden&&M&&!mBusy&&mLast&&Object.keys(M.map).length&&Date.now()-(M.at||0)>=MEV&&Date.now()-mLast>5*6e4)mSync()},3e4);
+const MEV=4*36e5;setInterval(()=>{if(!document.hidden&&M&&!mBusy&&mLast&&Object.keys(M.map).length&&(Date.now()-(M.at||0)>=MEV||mSteps())&&Date.now()-mLast>5*6e4)mSync()},3e4);
 // резервна копія: усі документи сховища одним файлом JSON
 let bdb=null,broot='',bbusy=false;
 const bmsg=t=>{$('bmsg').textContent=t;$('bmsg').hidden=!t};
